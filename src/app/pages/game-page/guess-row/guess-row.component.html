@@ -1,0 +1,23 @@
+<div class="guess-row">
+  <div class="word-container">
+    @for (result of guess().letterResults; track $index) {
+      <guess-char
+        [char]="result.char"
+        [status]="result.status"
+        [revealed]="revealed()"
+        [resetToken]="resetToken()"/>
+    }
+  </div>
+
+  <div class="stats-container">
+    <div class="stat-box correct" title="Letras na posição correta">
+      {{ guess().correct }}
+    </div>
+    <div class="stat-box missplaced" title="Letras na posição incorreta">
+      {{ guess().missplaced }}
+    </div>
+    <div class="stat-box incorrect" title="Letras que não existem na palavra">
+      {{ guess().incorrect }}
+    </div>
+  </div>
+</div>

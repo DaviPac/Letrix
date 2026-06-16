@@ -1,0 +1,116 @@
+.home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: clamp(3rem, 15vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: 0.3rem;
+  color: #ffffff;
+}
+
+.brand-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #818384;
+  letter-spacing: 0.06rem;
+}
+
+/* Mode buttons */
+.mode-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-family: 'Inter', Arial, sans-serif;
+  text-align: left;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active { transform: scale(0.97); }
+.btn:hover  { filter: brightness(1.1); }
+
+.btn-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  width: 32px;
+  text-align: center;
+}
+
+.btn-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.btn-text strong {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.btn-text small {
+  font-size: 0.78rem;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.btn-daily {
+  background-color: #538d4e;
+  border-color: #538d4e;
+  color: #ffffff;
+}
+
+.btn-infinite {
+  background-color: transparent;
+  border-color: #818384;
+  color: #ffffff;
+}
+
+/* Help */
+.btn-help {
+  background: none;
+  border: none;
+  color: #818384;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.875rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px;
+}
+
+.btn-help:hover { color: #ffffff; }

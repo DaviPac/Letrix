@@ -1,12 +1,11 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { HomePage } from "./pages/home-page/home-page";
+import { MNavigatorOutletComponent, MModalOutletComponent } from "@angular-mobile/router";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [HomePage, MNavigatorOutletComponent, MModalOutletComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
-export class App {
-  protected readonly title = signal('Letrix');
-}
+export class App {}

@@ -1,0 +1,30 @@
+<div class="keyboard">
+  @for (row of rows; track $index) {
+    <div class="keyboard-row">
+      @for (key of row; track key) {
+        <button
+          class="key"
+          [class.key--dim]="isDimmed(key)"
+          (click)="press(key)">
+          {{ key }}
+        </button>
+      }
+    </div>
+  }
+
+  <div class="keyboard-row keyboard-row--last">
+    <button class="key key--reset" (click)="pressReset()" title="Redefinir cores">↺</button>
+    @for (key of bottomRow; track key) {
+      <button
+        class="key"
+        [class.key--dim]="isDimmed(key)"
+        (click)="press(key)">
+        {{ key }}
+      </button>
+    }
+    <div class="key-stack">
+      <button class="key key--action" (click)="press('⌫')">⌫</button>
+      <button class="key key--action" (click)="press('ENTER')">ENT</button>
+    </div>
+  </div>
+</div>

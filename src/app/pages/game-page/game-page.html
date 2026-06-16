@@ -1,0 +1,70 @@
+<m-page class="page">
+<header class="game-header">
+  <button class="header-btn" (click)="goHome()" title="Voltar ao início">&#8592;</button>
+  <h1 class="game-title">LETRIX</h1>
+  <button class="header-btn" (click)="showHelp.set(true)" title="Como jogar">?</button>
+</header>
+<div class="header-divider"></div>
+
+<div class="game-container">
+  @if (invalidWord()) {
+    <div class="toast toast-error">Palavra inválida</div>
+  }
+  @if (won()) {
+    <div class="toast toast-success">Você acertou!</div>
+  }
+
+  @if (mode === GameMode.Daily) {
+    <div class="day-selector">
+      <button class="day-nav-btn" (click)="goToPrevDay()">&#8249;</button>
+      <span class="day-label">{{ dayLabel() }}</span>
+      <button class="day-nav-btn" (click)="goToNextDay()" [disabled]="isToday()">&#8250;</button>
+    </div>
+  }
+
+  <div class="board">
+    @for (guess of guesses(); track $index) {
+      <guess-row [guess]="guess" [revealed]="won() || lost()" [resetToken]="resetToken()"></guess-row>
+    }
+
+    @if (!won() && !lost()) {
+      <div class="active-row">
+        <div class="active-word">
+          @for (letter of currentLetters(); track $index) {
+            <div
+              class="active-cell"
+              [class.active-cell--filled]="letter !== ''"
+              [class.active-cell--cursor]="$index === activeCellIndex()"
+              (click)="setActiveCellIndex($index)">
+              {{ letter }}
+            </div>
+          }
+        </div>
+        <div class="stats-spacer"></div>
+      </div>
+    }
+  </div>
+
+  @if (lost()) {
+    <div class="answer-reveal">
+      A palavra era <strong>{{ answer() }}</strong>
+    </div>
+  }
+
+  @if (mode === GameMode.Infinite && (won() || lost())) {
+    <button class="btn-new-word" (click)="newWord()">Nova Palavra</button>
+  }
+
+  @if (!won() && !lost()) {
+    <app-keyboard
+      (keyPressed)="onKeyboardPress($event)"
+      (resetPressed)="onResetColors()"
+      [usedLetters]="usedLetters()">
+    </app-keyboard>
+  }
+</div>
+
+@if (showHelp()) {
+  <help-modal (close)="showHelp.set(false)" />
+}
+</m-page>

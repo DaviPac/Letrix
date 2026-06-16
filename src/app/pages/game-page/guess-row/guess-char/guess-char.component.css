@@ -1,0 +1,47 @@
+@keyframes pop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(0.88); }
+  70%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.letter-box {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #3a3a3c;
+  border-radius: 4px;
+  font-size: calc(var(--cell-size) * 0.6);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: #121213;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s ease;
+}
+
+.letter-box:hover {
+  border-color: #818384;
+}
+
+.letter-box.popping {
+  animation: pop 0.2s ease-in-out;
+}
+
+.letter-box.correct {
+  background-color: #538d4e;
+  border-color: #538d4e;
+}
+
+.letter-box.missplaced {
+  background-color: #b59f3b;
+  border-color: #b59f3b;
+}
+
+.letter-box.incorrect {
+  background-color: #e23636;
+  border-color: #e23636;
+}

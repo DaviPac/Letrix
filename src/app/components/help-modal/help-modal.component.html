@@ -1,0 +1,34 @@
+<div class="backdrop" (click)="close.emit()">
+  <div class="panel" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="close.emit()">&#x2715;</button>
+
+    <h2 class="panel-title">Como Jogar</h2>
+
+    <ol class="steps">
+      <li>Digite uma palavra de 5 letras e pressione <strong>ENTER</strong>.</li>
+      <li>
+        Os três quadros à direita de cada linha mostram a contagem de letras:
+        <div class="legend">
+          <span class="legend-box correct"></span> Letra na posição certa
+          <span class="legend-box missplaced"></span> Letra certa, posição errada
+          <span class="legend-box incorrect"></span> Letra não existe na palavra
+        </div>
+      </li>
+      <li>
+        <strong>Clique em cada letra</strong> para marcar a cor manualmente como
+        ferramenta auxiliar.
+        <div class="cycle">
+          <span class="cycle-cell">A</span>
+          <span class="cycle-arrow">&#8594;</span>
+          <span class="cycle-cell correct">A</span>
+          <span class="cycle-arrow">&#8594;</span>
+          <span class="cycle-cell missplaced">A</span>
+          <span class="cycle-arrow">&#8594;</span>
+          <span class="cycle-cell incorrect">A</span>
+          <span class="cycle-arrow">&#8594;</span>
+          <span class="cycle-cell">A</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+</div>

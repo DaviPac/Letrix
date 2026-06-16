@@ -1,3 +1,32 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@angular-mobile/ui/styles/tokens.css';
 
-@import 'tailwindcss';
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --cell-size: clamp(36px, 11.5vw, 54px);
+  --cell-gap:  clamp(3px, 1.4vw, 6px);
+  --stat-size: clamp(26px, 7.5vw, 38px);
+  --stat-gap:  clamp(3px, 1.4vw, 6px);
+  --row-gap:   clamp(8px, 2.8vw, 24px);
+  --key-height: clamp(44px, 12vw, 58px);
+  --key-gap:    clamp(3px, 1.4vw, 6px);
+  max-height: 100vh;
+}
+
+body {
+  background-color: #121213;
+  color: #ffffff;
+  margin: 0;
+  font-family: 'Inter', Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+:root {
+  --amk-color-bg: #121213;       /* fundo das páginas empurradas */
+  --amk-color-surface: #1a1a1b;  /* opcional, usado por outros componentes AMK */
+}

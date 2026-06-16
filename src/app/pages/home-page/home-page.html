@@ -1,0 +1,34 @@
+<div class="home">
+  <div class="home-content">
+    <div class="brand">
+      <h1 class="brand-title">LETRIX</h1>
+      <p class="brand-sub">O Termo do dia</p>
+    </div>
+
+    <div class="mode-buttons">
+      <button class="btn btn-daily" (click)="startDaily()">
+        <span class="btn-icon">&#9728;</span>
+        <span class="btn-text">
+          <strong>Modo Diário</strong>
+          <small>Uma palavra por dia</small>
+        </span>
+      </button>
+
+      <button class="btn btn-infinite" (click)="startInfinite()">
+        <span class="btn-icon">&#8734;</span>
+        <span class="btn-text">
+          <strong>Modo Infinito</strong>
+          <small>Jogue sem parar</small>
+        </span>
+      </button>
+    </div>
+
+    <button class="btn-help" (click)="showHelp.set(true)">
+      Como jogar?
+    </button>
+  </div>
+</div>
+
+@if (showHelp()) {
+  <help-modal (close)="showHelp.set(false)" />
+}
